@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>SnapFrame — Configuración Remota (24h)</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #0e1117;
+      --card-inner: #151a24;
+      --stroke: #263042;
+      --text: #ffffff;
+      --muted: #a6b4c8;
+      --accent: #f5b041;
+      --accent-text: #0b0d12;
+      --teal: #4ecdc4;
+      --danger: #ff6b6b;
+      --ok-bg: #0b261c;
+      --ok-border: #22c55e;
+      --err-bg: #2a1014;
+      --err-border: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    body {
+      padding: 16px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 4px 2px;
+    }
+
+    .header img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      background: #111;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .header p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .state-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .state-card h2 {
+      margin: 12px 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .state-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .state-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .state-ok h2 { color: #86efac; }
+
+    .state-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .state-err h2 { color: #fca5a5; }
+
+    .state-icon {
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    select, input[type="text"], input[type="password"] {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: var(--card-inner);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      background: var(--card-inner);
+      border: 1px solid var(--stroke);
+      cursor: pointer;
+    }
+
+    .toggle-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .switch {
+      position: relative;
+      width: 52px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #2b3445;
+      transition: background 0.2s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+      background: #0b0d12;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--teal);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      margin-left: auto;
+      font-size: 1.3rem;
+      color: var(--muted);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .details-body {
+      margin-top: 14px;
+    }
+
+    .hint {
+      margin: 0 0 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .submit-bar {
+      position: sticky;
+      bottom: 10px;
+      z-index: 10;
+      padding-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 56px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .inline-error {
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto;
+      border: 3px solid var(--stroke);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <img src="./snapframe_logo.png" alt="SnapFrame" width="54" height="54" />
+      <div>
+        <h1>SnapFrame</h1>
+        <p>Configuración remota temporal (24 h)</p>
+      </div>
+    </header>
+
+    <div id="validityPill" class="pill hidden">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="validityText">Sesión válida</span>
+    </div>
+
+    <!-- Estado: Cargando -->
+    <section id="stateLoading" class="card state-card" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Verificando enlace seguro…</h2>
+      <p>Comprobando validez de tu sesión en SnapFrame.</p>
+    </section>
+
+    <!-- Estado: Inválido / Expirado -->
+    <section id="stateError" class="card state-card state-err hidden" aria-live="assertive">
+      <div class="state-icon" aria-hidden="true">⚠️</div>
+      <h2 id="errorTitle">Enlace expirado o inválido</h2>
+      <p id="errorMessage">Enlace expirado o inválido. Genera uno nuevo en SnapFrame.</p>
+    </section>
+
+    <!-- Estado: Enviado con éxito -->
+    <section id="stateSuccess" class="card state-card state-ok hidden" aria-live="polite">
+      <div class="state-icon" aria-hidden="true">✅</div>
+      <h2>Configuración enviada</h2>
+      <p>Configuración enviada. Ya puedes cerrar esta página. SnapFrame aplicará tus cambios automáticamente al volver a la app o al pulsar «Comprobar ahora» y eliminará esta sesión temporal.</p>
+    </section>
+
+    <!-- Formulario principal -->
+    <form id="setupForm" class="hidden" novalidate>
+      <div id="formError" class="inline-error hidden" role="alert"></div>
+
+      <!-- Bloque 1: Presentación -->
+      <section class="card">
+        <h2 class="section-title">Presentación</h2>
+
+        <div class="field">
+          <label class="field-label" for="intervalSec">Intervalo entre fotos</label>
+          <select id="intervalSec" name="intervalSec">
+            <option value="5">5 segundos</option>
+            <option value="10">10 segundos</option>
+            <option value="15" selected>15 segundos</option>
+            <option value="30">30 segundos</option>
+            <option value="60">1 minuto</option>
+            <option value="120">2 minutos</option>
+            <option value="300">5 minutos</option>
+            <option value="600">10 minutos</option>
+          </select>
+        </div>
+
+        <label class="toggle-row" for="shuffle">
+          <span class="toggle-text">
+            <span class="toggle-title">Orden aleatorio</span>
+            <span class="toggle-sub">Mezcla tus fotografías automáticamente</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="shuffle" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="fillScreen">
+          <span class="toggle-text">
+            <span class="toggle-title">Llenar pantalla</span>
+            <span class="toggle-sub">Recorta bordes para ocupar toda la pantalla</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="fillScreen" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="showClock">
+          <span class="toggle-text">
+            <span class="toggle-title">Mostrar hora</span>
+            <span class="toggle-sub">Rota de esquina cada 2 min contra quemado</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="showClock" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="showDate">
+          <span class="toggle-text">
+            <span class="toggle-title">Mostrar fecha</span>
+            <span class="toggle-sub">Debajo del reloj en pantalla completa</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="showDate" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="showBluetooth">
+          <span class="toggle-text">
+            <span class="toggle-title">Botón enviar por Bluetooth</span>
+            <span class="toggle-sub">Comparte la foto actual limpia sin reloj</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="showBluetooth" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <!-- Bloque 2: Pantalla y modo noche -->
+      <section class="card">
+        <h2 class="section-title">Modo noche</h2>
+
+        <label class="toggle-row" for="nightModeEnabled">
+          <span class="toggle-text">
+            <span class="toggle-title">Activar horario nocturno</span>
+            <span class="toggle-sub">Reduce el brillo automáticamente por la noche</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="nightModeEnabled" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="nightClockOnly">
+          <span class="toggle-text">
+            <span class="toggle-title">Modo reloj nocturno</span>
+            <span class="toggle-sub">Muestra solo el reloj sobre negro puro OLED</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="nightClockOnly" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <!-- Bloque 3: Fondo de pantalla y filtro "Foto de hoy (24 h)" -->
+      <section class="card">
+        <h2 class="section-title">Fondo automático y Foto de hoy (24 h)</h2>
+
+        <label class="toggle-row" for="wallpaperEnabled">
+          <span class="toggle-text">
+            <span class="toggle-title">Cambiar fondo automáticamente</span>
+            <span class="toggle-sub">Actualiza el fondo del dispositivo en segundo plano</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="wallpaperEnabled" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <div class="field" style="margin-top: 12px;">
+          <label class="field-label" for="wallpaperIntervalHours">Frecuencia del fondo de pantalla</label>
+          <select id="wallpaperIntervalHours" name="wallpaperIntervalHours">
+            <option value="1">Cada 1 hora</option>
+            <option value="6" selected>Cada 6 horas</option>
+            <option value="12">Cada 12 horas</option>
+            <option value="24">1 vez al día (24 h)</option>
+          </select>
+        </div>
+
+        <label class="toggle-row" for="wallpaperTodayOnly">
+          <span class="toggle-text">
+            <span class="toggle-title">Solo «Foto de hoy» (últimas 24 h)</span>
+            <span class="toggle-sub">Usa únicamente fotos tomadas en las últimas 24 horas</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="wallpaperTodayOnly" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </section>
+
+      <!-- Bloque 4: Google Photos (opcional, campos exactos de CloudRemoteSetupClient) -->
+      <details>
+        <summary>Google Photos (opcional / avanzado)</summary>
+        <div class="details-body">
+          <p class="hint">
+            Si deseas vincular o actualizar una sesión de Google Photos Picker en SnapFrame,
+            completa solo los campos que necesites. Se guardarán cifrados con AES-256-GCM en la tablet
+            y se borrarán de la nube al instante.
+          </p>
+
+          <div class="field">
+            <label class="field-label" for="googlePickerSessionId">ID de sesión de Google Photos Picker</label>
+            <input type="text" id="googlePickerSessionId" autocomplete="off" spellcheck="false"
+                   placeholder="Opcional (ej. ID de sesión Picker)" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="googleAccessToken">Google Access Token</label>
+            <input type="password" id="googleAccessToken" autocomplete="off"
+                   placeholder="Opcional (dejar vacío para no cambiar)" />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="googleRefreshToken">Google Refresh Token</label>
+            <input type="password" id="googleRefreshToken" autocomplete="off"
+                   placeholder="Opcional (dejar vacío para no cambiar)" />
+          </div>
+        </div>
+      </details>
+
+      <div class="submit-bar">
+        <button id="btnSubmit" type="submit" class="btn-primary">Enviar configuración a SnapFrame</button>
+      </div>
+    </form>
+
+    <footer>
+      Conexión cifrada HTTPS · Se elimina automáticamente tras aplicarse ·
+      <a href="./privacy.html">Política de Privacidad</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // CONFIGURACIÓN DE FIREBASE (proyecto nopallabs-snapframe)
+      // Reemplaza YOUR_FIREBASE_WEB_API_KEY por tu Web API Key de Firebase Console
+      // antes de hacer commit en GitHub Pages (protegida por Firestore Rules).
+      // =========================================================================
+      var FIREBASE_PROJECT_ID = "nopallabs-snapframe";
+      var FIREBASE_WEB_API_KEY = "YOUR_FIREBASE_WEB_API_KEY";
+      var COLLECTION_NAME = "setupSessions";
+      var SESSION_ID_REGEX = /^[A-Za-z0-9_-]{24,64}$/;
+
+      var elLoading = document.getElementById("stateLoading");
+      var elError = document.getElementById("stateError");
+      var elErrorTitle = document.getElementById("errorTitle");
+      var elErrorMessage = document.getElementById("errorMessage");
+      var elSuccess = document.getElementById("stateSuccess");
+      var elForm = document.getElementById("setupForm");
+      var elFormError = document.getElementById("formError");
+      var elValidityPill = document.getElementById("validityPill");
+      var elValidityText = document.getElementById("validityText");
+      var btnSubmit = document.getElementById("btnSubmit");
+
+      var activeSessionId = null;
+
+      function hideAllStates() {
+        elLoading.classList.add("hidden");
+        elError.classList.add("hidden");
+        elSuccess.classList.add("hidden");
+        elForm.classList.add("hidden");
+      }
+
+      function showFatalError(title, message) {
+        hideAllStates();
+        elValidityPill.classList.add("hidden");
+        elErrorTitle.textContent = title || "Enlace expirado o inválido";
+        elErrorMessage.textContent = message || "Enlace expirado o inválido. Genera uno nuevo en SnapFrame.";
+        elError.classList.remove("hidden");
+      }
+
+      function showFormError(message) {
+        if (!message) {
+          elFormError.classList.add("hidden");
+          elFormError.textContent = "";
+          return;
+        }
+        elFormError.textContent = message;
+        elFormError.classList.remove("hidden");
+      }
+
+      function buildDocumentBaseUrl(sessionId) {
+        return "https://firestore.googleapis.com/v1/projects/"
+          + encodeURIComponent(FIREBASE_PROJECT_ID)
+          + "/databases/(default)/documents/"
+          + encodeURIComponent(COLLECTION_NAME)
+          + "/" + encodeURIComponent(sessionId);
+      }
+
+      function readFieldString(fields, key) {
+        if (!fields || !fields[key]) return "";
+        if (typeof fields[key].stringValue === "string") return fields[key].stringValue;
+        if (typeof fields[key].timestampValue === "string") return fields[key].timestampValue;
+        return "";
+      }
+
+      function readFieldInt(fields, key) {
+        if (!fields || !fields[key]) return 0;
+        if (fields[key].integerValue !== undefined) {
+          var parsed = parseInt(fields[key].integerValue, 10);
+          return isNaN(parsed) ? 0 : parsed;
+        }
+        if (typeof fields[key].doubleValue === "number") {
+          return Math.floor(fields[key].doubleValue);
+        }
+        return 0;
+      }
+
+      function resolveExpiresAtMs(fields) {
+        var fromTs = readFieldString(fields, "expiresAt");
+        var tsMs = fromTs ? Date.parse(fromTs) : NaN;
+        var intMs = readFieldInt(fields, "expiresAtMs");
+        if (!isNaN(tsMs) && intMs > 0) {
+          return Math.min(tsMs, intMs);
+        }
+        if (!isNaN(tsMs)) return tsMs;
+        return intMs;
+      }
+
+      function formatRemainingTime(expiresAtMs) {
+        var diffMs = expiresAtMs - Date.now();
+        if (diffMs <= 0) return "Expirado";
+        var totalMin = Math.floor(diffMs / 60000);
+        var hours = Math.floor(totalMin / 60);
+        var mins = totalMin % 60;
+        if (hours > 0) {
+          return "Válido por " + hours + " h " + mins + " min";
+        }
+        return "Válido por " + Math.max(1, mins) + " min";
+      }
+
+      function extractApiError(status, json) {
+        var msg = (json && json.error && json.error.message) ? String(json.error.message) : "";
+        if (status === 403) {
+          return "Permiso denegado (HTTP 403). Verifica las reglas de Firestore para setupSessions y la API Key.";
+        }
+        if (status === 404) {
+          return "Enlace expirado o inválido. Genera uno nuevo en SnapFrame.";
+        }
+        return msg ? ("Error HTTP " + status + ": " + msg) : ("Error de servidor (HTTP " + status + ").");
+      }
+
+      async function verifySession() {
+        if (!FIREBASE_WEB_API_KEY || FIREBASE_WEB_API_KEY.indexOf("YOUR_") === 0) {
+          showFatalError(
+            "Configuración pendiente",
+            "Reemplaza YOUR_FIREBASE_WEB_API_KEY en docs/setup.html con la Web API Key de nopallabs-snapframe."
+          );
+          return;
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        var sessionId = (params.get("id") || "").trim();
+        if (!SESSION_ID_REGEX.test(sessionId)) {
+          showFatalError("Enlace inválido", "Enlace expirado o inválido. Genera uno nuevo en SnapFrame.");
+          return;
+        }
+
+        var getUrl = buildDocumentBaseUrl(sessionId) + "?key=" + encodeURIComponent(FIREBASE_WEB_API_KEY);
+        try {
+          var response = await fetch(getUrl, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+          });
+
+          var data = null;
+          try {
+            data = await response.json();
+          } catch (_) {
+            data = null;
+          }
+
+          if (response.status === 404) {
+            showFatalError("Enlace expirado o inválido", "Enlace expirado o inválido. Genera uno nuevo en SnapFrame.");
+            return;
+          }
+
+          if (!response.ok || !data || !data.fields) {
+            showFatalError("No se pudo validar el enlace", extractApiError(response.status, data));
+            return;
+          }
+
+          var fields = data.fields;
+          var status = readFieldString(fields, "status").trim().toLowerCase();
+          if (status === "expired" || status === "deleted" || status === "consumed") {
+            showFatalError("Enlace expirado o inválido", "Enlace expirado o inválido. Genera uno nuevo en SnapFrame.");
+            return;
+          }
+
+          var expiresAtMs = resolveExpiresAtMs(fields);
+          if (!expiresAtMs || expiresAtMs <= Date.now()) {
+            showFatalError("Enlace expirado", "Enlace expirado o inválido. Genera uno nuevo en SnapFrame.");
+            return;
+          }
+
+          if (status === "completed") {
+            hideAllStates();
+            elValidityPill.classList.add("hidden");
+            elSuccess.classList.remove("hidden");
+            return;
+          }
+
+          activeSessionId = sessionId;
+          elValidityText.textContent = formatRemainingTime(expiresAtMs);
+          elValidityPill.classList.remove("hidden");
+          hideAllStates();
+          elForm.classList.remove("hidden");
+        } catch (err) {
+          showFatalError(
+            "Error de conexión",
+            "No se pudo conectar con Firebase Firestore. Comprueba tu conexión a Internet e inténtalo de nuevo."
+          );
+        }
+      }
+
+      elForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!activeSessionId) return;
+
+        showFormError("");
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "Enviando configuración…";
+
+        // Campos exactos leídos por CloudRemoteSetupClient.java (parseAndApplyDocument / applySettingsFromFields)
+        var fields = {
+          status: { stringValue: "completed" },
+          intervalSec: { integerValue: String(parseInt(document.getElementById("intervalSec").value, 10) || 15) },
+          shuffle: { booleanValue: Boolean(document.getElementById("shuffle").checked) },
+          fillScreen: { booleanValue: Boolean(document.getElementById("fillScreen").checked) },
+          showClock: { booleanValue: Boolean(document.getElementById("showClock").checked) },
+          showDate: { booleanValue: Boolean(document.getElementById("showDate").checked) },
+          showBluetooth: { booleanValue: Boolean(document.getElementById("showBluetooth").checked) },
+          nightModeEnabled: { booleanValue: Boolean(document.getElementById("nightModeEnabled").checked) },
+          nightClockOnly: { booleanValue: Boolean(document.getElementById("nightClockOnly").checked) },
+          wallpaperEnabled: { booleanValue: Boolean(document.getElementById("wallpaperEnabled").checked) },
+          wallpaperIntervalHours: { integerValue: String(parseInt(document.getElementById("wallpaperIntervalHours").value, 10) || 6) },
+          wallpaperTodayOnly: { booleanValue: Boolean(document.getElementById("wallpaperTodayOnly").checked) }
+        };
+
+        var gpPickerId = document.getElementById("googlePickerSessionId").value.trim();
+        var gpAccess = document.getElementById("googleAccessToken").value.trim();
+        var gpRefresh = document.getElementById("googleRefreshToken").value.trim();
+
+        if (gpPickerId) {
+          fields.googlePickerSessionId = { stringValue: gpPickerId };
+        }
+        if (gpAccess) {
+          fields.googleAccessToken = { stringValue: gpAccess };
+        }
+        if (gpRefresh) {
+          fields.googleRefreshToken = { stringValue: gpRefresh };
+        }
+
+        var fieldKeys = Object.keys(fields);
+        var maskParams = fieldKeys.map(function (k) {
+          return "updateMask.fieldPaths=" + encodeURIComponent(k);
+        }).join("&");
+
+        var patchUrl = buildDocumentBaseUrl(activeSessionId)
+          + "?" + maskParams
+          + "&key=" + encodeURIComponent(FIREBASE_WEB_API_KEY);
+
+        try {
+          var response = await fetch(patchUrl, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({ fields: fields })
+          });
+
+          var data = null;
+          try {
+            data = await response.json();
+          } catch (_) {
+            data = null;
+          }
+
+          if (!response.ok) {
+            showFormError(extractApiError(response.status, data));
+            btnSubmit.disabled = false;
+            btnSubmit.textContent = "Enviar configuración a SnapFrame";
+            return;
+          }
+
+          // Limpiar inputs sensibles en memoria DOM
+          document.getElementById("googleAccessToken").value = "";
+          document.getElementById("googleRefreshToken").value = "";
+          document.getElementById("googlePickerSessionId").value = "";
+
+          hideAllStates();
+          elValidityPill.classList.add("hidden");
+          elSuccess.classList.remove("hidden");
+        } catch (err) {
+          showFormError("No se pudo enviar la configuración. Verifica tu conexión e inténtalo nuevamente.");
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = "Enviar configuración a SnapFrame";
+        }
+      });
+
+      verifySession();
+    })();
+  </script>
+</body>
+</html>
