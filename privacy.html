@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — SnapFrame</title>
+  <style>
+    :root {
+      --bg: #0f1623;
+      --card: #182233;
+      --stroke: #2a3a54;
+      --text: #f4f6fa;
+      --muted: #9db0c9;
+      --accent: #f5b041;
+      --teal: #4ecdc4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 1.9rem;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      color: var(--teal);
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--stroke);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); font-size: 0.98rem; }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(78, 205, 196, 0.14);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    a { color: var(--accent); }
+    code {
+      background: #121a28;
+      border: 1px solid var(--stroke);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .en-section {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 2px solid var(--stroke);
+    }
+    footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">SnapFrame · Marco de Fotos Digital</span>
+    <h1>Política de Privacidad</h1>
+    <p class="meta">
+      Última actualización: 29 de diciembre de 2026 · Aplicación: <strong>SnapFrame</strong>
+      (<code>com.aistudio.marcoqr.vtxkpn</code>)
+    </p>
+
+    <p>
+      <strong>SnapFrame</strong> es una aplicación de marco de fotos digital diseñada para funcionar
+      directamente en tu dispositivo Android con privacidad estricta. No operamos servidores propios,
+      no recopilamos datos personales, no incluimos publicidad ni telemetría y nunca vendemos ni
+      compartimos tu información con terceros.
+    </p>
+
+    <h2>1. Datos a los que accede la aplicación</h2>
+    <p>
+      SnapFrame solo accede a las fuentes de fotografías que tú autorizas expresamente:
+    </p>
+    <ul>
+      <li>
+        <strong>Google Photos (Google Photos Picker API):</strong> solicita únicamente el permiso de
+        solo lectura <code>https://www.googleapis.com/auth/photospicker.mediaitems.readonly</code>.
+        La app solo puede leer las fotografías que selecciones manualmente desde el selector oficial
+        de Google Photos, exclusivamente para mostrarlas en tu pantalla.
+      </li>
+      <li>
+        <strong>Microsoft OneDrive:</strong> solicita únicamente permisos de solo lectura
+        (<code>Files.Read</code> y <code>offline_access</code>) para listar tus carpetas y mostrar las
+        imágenes seleccionadas en el marco.
+      </li>
+      <li>
+        <strong>Carpetas y fotos locales:</strong> utiliza el selector del sistema de Android
+        (Storage Access Framework) para leer únicamente las carpetas o imágenes que elijas, sin
+        solicitar permisos amplios de almacenamiento.
+      </li>
+    </ul>
+
+    <h2>2. Uso limitado y no recopilación de datos</h2>
+    <ul>
+      <li>
+        Toda comunicación con Google y Microsoft se realiza directamente desde tu dispositivo mediante
+        conexiones cifradas HTTPS (TLS 1.2+), sin intermediarios.
+      </li>
+      <li>
+        El uso y la transferencia de la información recibida de las API de Google por parte de SnapFrame
+        cumplen estrictamente con la
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">
+          Política de Datos de Usuario de los Servicios API de Google
+        </a>, incluidos los requisitos de <strong>Uso Limitado (Limited Use)</strong>.
+      </li>
+      <li>
+        No utilizamos tus fotografías ni tus datos para publicidad, perfilado, análisis ni
+        entrenamiento de modelos de inteligencia artificial.
+      </li>
+    </ul>
+
+    <h2>3. Almacenamiento local, seguridad y permisos</h2>
+    <ul>
+      <li>
+        <strong>Credenciales cifradas:</strong> los tokens OAuth y el hash de tu PIN opcional de 4
+        dígitos se almacenan únicamente en el almacenamiento privado del dispositivo, cifrados con
+        AES-256-GCM (respaldados por Android Keystore). Las copias de seguridad en la nube de Android
+        están desactivadas (<code>allowBackup="false"</code>).
+      </li>
+      <li>
+        <strong>Caché temporal de imágenes:</strong> las fotos mostradas se guardan temporalmente en
+        la caché privada de la app (límite máximo de 30 MB) para permitir una reproducción fluida.
+      </li>
+      <li>
+        <strong>Sin ubicación ni sensores invasivos:</strong> SnapFrame no solicita permisos de GPS,
+        ubicación, cámara, micrófono ni contactos. El modo nocturno automático usa únicamente la zona
+        horaria del sistema.
+      </li>
+      <li>
+        <strong>Panel remoto local por Wi-Fi:</strong> si abres la pantalla de Ajustes, se habilita un
+        panel temporal solo dentro de tu red Wi-Fi local protegido con un token aleatorio por sesión,
+        que se detiene inmediatamente al salir de Ajustes.
+      </li>
+      <li>
+        <strong>Configuración remota opcional por Internet (24h):</strong> solo si generas
+        manualmente un enlace remoto, se crea una sesión temporal en Firestore
+        (<code>setupSessions</code>) sobre HTTPS (TLS 1.2+) con token aleatorio de 192 bits y vigencia
+        máxima de 24 horas. En cuanto SnapFrame recibe los ajustes, el documento temporal se elimina
+        de inmediato.
+      </li>
+      <li>
+        <strong>Compartir por Bluetooth:</strong> opcionalmente permite eliminar metadatos de
+        ubicación (EXIF/GPS) antes de enviar una foto localmente por Bluetooth.
+      </li>
+    </ul>
+
+    <h2>4. Control y eliminación de datos</h2>
+    <p>
+      Puedes desconectar tus cuentas y eliminar todos los tokens cifrados, el PIN, las preferencias y
+      la caché local de fotos en cualquier momento desde
+      <strong>Ajustes → Seguridad y configuración remota → Cerrar sesión y borrar datos</strong>.
+      También puedes revocar el acceso directamente desde la configuración de seguridad de tu cuenta
+      de <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google</a>
+      o de <a href="https://account.live.com/consent/Manage" target="_blank" rel="noopener noreferrer">Microsoft</a>.
+    </p>
+
+    <h2>5. Contacto</h2>
+    <p>
+      Si tienes preguntas sobre esta Política de Privacidad, puedes escribir a:
+      <a href="mailto:jorgemachorroalvarado@gmail.com">jorgemachorroalvarado@gmail.com</a>.
+    </p>
+
+    <section class="en-section" lang="en">
+      <h1>Privacy Policy (English Summary)</h1>
+      <p>
+        <strong>SnapFrame</strong> (<code>com.aistudio.marcoqr.vtxkpn</code>) is an on-device digital
+        photo frame application for Android. We do not operate backend servers, collect personal data,
+        display ads, or share user data with third parties.
+      </p>
+      <ul>
+        <li>
+          <strong>Google Photos Picker API:</strong> SnapFrame requests only the read-only scope
+          <code>https://www.googleapis.com/auth/photospicker.mediaitems.readonly</code> to display the
+          exact photos you explicitly choose in Google's official picker.
+        </li>
+        <li>
+          <strong>Google API Limited Use Disclosure:</strong> SnapFrame's use and transfer to any other
+          app of information received from Google APIs adheres to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">
+            Google API Services User Data Policy
+          </a>, including the Limited Use requirements.
+        </li>
+        <li>
+          <strong>On-device security &amp; deletion:</strong> OAuth tokens and your optional PIN hash
+          are encrypted locally on your device using AES-256-GCM / Android Keystore. If you optionally
+          create a 24-hour remote setup link, a temporary encrypted-transport HTTPS session document
+          (<code>setupSessions</code>) is used and deleted immediately after sync or expiration. You
+          can delete all stored tokens, PIN, preferences, and cached photos at any time inside the app
+          (<em>Cerrar sesión y borrar datos</em>) or by revoking access in your Google or Microsoft
+          account settings.
+        </li>
+        <li>
+          <strong>Contact:</strong>
+          <a href="mailto:jorgemachorroalvarado@gmail.com">jorgemachorroalvarado@gmail.com</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <a href="./index.html">← Volver a la página principal de SnapFrame</a>
+    </footer>
+  </main>
+</body>
+</html>
